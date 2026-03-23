@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HAPPY BIRTHDAY VINE😊</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    background:radial-gradient(circle,cyan,cyan);
+    font-family:Arial, sans-serif;
+    overflow:hidden;
+    text-align:center;
+    color:black;
+}
+
+/* Greeting */
+h1{
+    font-size:42px;
+    margin-bottom:20px;
+}
+
+/* Button (FIXED POSITION) */
+#msgBtn{
+    padding:15px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    background:#ff4d6d;
+    color:white;
+    cursor:pointer;
+    margin-bottom:20px;
+}
+
+/* Letter */
+#letter{
+    display:none;
+    position:absolute;
+    background:white;
+    color:black;
+    padding:25px;
+    border-radius:20px;
+    width:300px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+    animation:fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:scale(0.8);}
+    to{opacity:1; transform:scale(1);}
+}
+
+/* Fireworks */
+.firework{
+    position:absolute;
+    width:5px;
+    height:5px;
+    border-radius:50%;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Happy birthday sayo😊😚</h1>
+
+<button id="msgBtn">I have a message for you 💌</button>
+
+<div id="letter">
+    <h2>Para sayo Vine😊😚☺️</h2>
+    <p>
+        Happy Birthday! 🥳<br><br>
+         Sayang wala ka🙁pero okay lang dahil sabi mo sakin para sa pangarap mo kaya pagbutihin mo paga-aral mo ahh balang araw pag nag kita tayo makikita kita na natupad mo mga pangarap mo,eto tandaan mo nandito lang ako pag kaylangan moko☺️💕 at yung promise ko pala na hindi kita kakalimutan unti unti ko nang masira dahil sa medjo may amnesia ako pero ill try my best na hindi kita kakalimutan and this day ay especial na araw mo again Vine happy happy birthday sayo i hope na naaalala mo parin ako kahit papano i miss you so much😊☺️<br><br>
+        Sorry kung eto lang kaya kong gawin ang gawan ka ng birthday letter gamit ang link sana magustuhan mo. 🎉<br><br>From:ronnel<br><br><br><br>MARCH 23,2026<br><br>Monday at 10:30pm
+    </p>
+</div>
+
+<!-- MUSIC -->
+<audio id="music" autoplay loop>
+    <source src="Vine.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const btn = document.getElementById("msgBtn");
+const letter = document.getElementById("letter");
+const music = document.getElementById("music");
+
+// autoplay fix
+window.onload = () => {
+    music.play().catch(() => {
+        document.body.addEventListener("click", () => music.play(), {once:true});
+    });
+};
+
+btn.onclick = () => {
+    document.querySelector("h1").style.display = "none";
+    btn.style.display = "none";
+    letter.style.display = "block";
+    startFireworks();
+};
+
+// FIREWORKS
+function startFireworks(){
+    setInterval(createFirework, 600);
+}
+
+function createFirework(){
+    let x = Math.random() * window.innerWidth;
+    let y = Math.random() * window.innerHeight / 2;
+
+    for(let i=0;i<30;i++){
+        let fw = document.createElement("div");
+        fw.className = "firework";
+
+        let angle = Math.random() * 2 * Math.PI;
+        let distance = Math.random() * 100;
+
+        let dx = Math.cos(angle) * distance;
+        let dy = Math.sin(angle) * distance;
+
+        fw.style.left = x + "px";
+        fw.style.top = y + "px";
+        fw.style.background = randomColor();
+
+        document.body.appendChild(fw);
+
+        fw.animate([
+            {transform:"translate(0,0)", opacity:1},
+            {transform:`translate(${dx}px,${dy}px)`, opacity:0}
+        ],{
+            duration:1000,
+            easing:"ease-out"
+        });
+
+        setTimeout(()=> fw.remove(),1000);
+    }
+}
+
+function randomColor(){
+    const colors = ["#ff4d6d","#ffd166","#06d6a0","#00f5ff","#9b5de5"];
+    return colors[Math.floor(Math.random()*colors.length)];
+}
+</script>
+
+</body>
+</html>
